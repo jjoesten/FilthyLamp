@@ -19,6 +19,10 @@ WiFiManager wifiManager;
 #include "RestAPIEndpoints.h"
 RestAPIEndpoints restAPIEndpoints;
 
+// Web Server
+#include "WebServer.h"
+WebServer webServer;
+
 // Hardware config string
 static const char *hwConfigJSON = {
     "{"
@@ -36,6 +40,9 @@ static const char *hwConfigJSON = {
 // Config for hardware
 ConfigBase hwConfig(hwConfigJSON);
 
+// Config for lamp
+ConfigNVS lampConfig("lamp", 2000);
+
 // Config for WiFi
 ConfigNVS wifiConfig("wifi", 100);
 
@@ -43,10 +50,14 @@ ConfigNVS wifiConfig("wifi", 100);
 #include "SerialConsole.h"
 SerialConsole serialConsole;
 
+// Led Strip
+ConfigNVS ledStripConfig("ledStrip", 100);
+#include "LEDStrip.h"
+LEDStrip ledStrip(ledStripConfig);
+
 // Rest API System
 #include "RestAPISystem.h"
-RestAPISystem restAPISystem(wifiManager, systemType, systemVersion);
-
+RestAPISystem restAPISystem(wifiManager, ledStrip, systemType, systemVersion);
 
 void setup() 
 {
@@ -54,6 +65,9 @@ void setup()
     Log.begin(LOG_LEVEL_TRACE, &Serial);
 
     Log.notice("%s %s (build %s %s)\n", systemType, systemVersion, buildDate, buildTime);
+
+    // Lamp Config
+    lampConfig.setup();
 
     // WiFi Config
     wifiConfig.setup();
@@ -64,9 +78,17 @@ void setup()
     // Serial Console
     serialConsole.setup(hwConfig, restAPIEndpoints);
 
-
     // Rest API endpoints
     restAPISystem.setup(restAPIEndpoints);
+
+    // Web Server
+    webServer.setup(hwConfig);
+    webServer.addEndpoints(restAPIEndpoints);
+    
+
+    // LED strip
+    ledStripConfig.setup();
+    ledStrip.setup(&lampConfig, "lampConfig/ledStrip");
 }
 
 void loop() 
@@ -76,10 +98,15 @@ void loop()
     wifiManager.service();
 
     // Web Server
+    if (wifiManager.isConnected())
+        webServer.begin(true);
 
     // System API
     restAPISystem.service();
 
     // Serial Console
     serialConsole.service();
+
+    // LED Strip
+    ledStrip.service();
 }

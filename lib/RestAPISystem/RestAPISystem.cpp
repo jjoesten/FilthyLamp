@@ -6,8 +6,9 @@ static const char* MODULE_PREFIX = "RestAPISystem: ";
 
 String RestAPISystem::_systemVersion;
 
-RestAPISystem::RestAPISystem(WiFiManager &wifiManager, const char *systemType, const char *systemVersion) :
-    _wifiManager(wifiManager)
+RestAPISystem::RestAPISystem(WiFiManager &wifiManager, LEDStrip &ledStrip, const char *systemType, const char *systemVersion) :
+    _wifiManager(wifiManager),
+    _ledStrip(ledStrip)
 {
     _deviceRestartPending = false;
     _deviceRestartMs = 0;
@@ -26,6 +27,12 @@ void RestAPISystem::setup(RestAPIEndpoints &endpoints)
     endpoints.addEndpoint("reset", RestAPIEndpointDef::ENDPOINT_CALLBACK, RestAPIEndpointDef::ENDPOINT_GET,
                 std::bind(&RestAPISystem::apiReset, this, std::placeholders::_1, std::placeholders::_2),
                 "Reset system");
+
+    // LED settings
+    endpoints.addEndpoint("setled", RestAPIEndpointDef::ENDPOINT_CALLBACK, RestAPIEndpointDef::ENDPOINT_POST,
+                std::bind(&RestAPISystem::apiSetLed, this, std::placeholders::_1, std::placeholders::_2),
+                "Set LED Strip Settings", "application/json", NULL, true, NULL,
+                std::bind(&RestAPISystem::apiSetLedBody, this, std::placeholders::_1, std::placeholders::_2, std::placeholders::_3, std::placeholders::_4, std::placeholders::_5));
 }
 
 void RestAPISystem::service()
@@ -71,4 +78,16 @@ void RestAPISystem::apiReset(String &reqStr, String &respStr)
 
     _deviceRestartPending = true;
     _deviceRestartMs = millis();
+}
+
+void RestAPISystem::apiSetLed(String &reqStr, String &respStr)
+{
+    Log.notice("%sSetLed %s\n", MODULE_PREFIX, reqStr.c_str());
+    Utils::setJsonBoolResult(respStr, true);
+}
+
+void RestAPISystem::apiSetLedBody(String &reqStr, uint8_t *pData, size_t len, size_t index, size_t total)
+{
+    Log.notice("%sSetLedBody len %d, %s\n", MODULE_PREFIX, len, reqStr.c_str());
+    _ledStrip.updateLedFromConfig(pData, len);
 }

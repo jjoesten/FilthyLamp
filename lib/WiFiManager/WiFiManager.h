@@ -36,6 +36,7 @@ public:
     void setup(ConfigBase& hwConfig, ConfigBase *pSysConfig, const char *defaultHostname);
     void service();
 
+    bool isConnected();
 
     static void wifiEventHandler(WiFiEvent_t event);
     static const char* getEventName(WiFiEvent_t event);

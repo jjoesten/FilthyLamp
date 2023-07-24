@@ -104,6 +104,11 @@ const char* WiFiManager::getEventName(WiFiEvent_t event)
     return sysEventNames[event];
 }
 
+bool WiFiManager::isConnected()
+{
+    return (WiFi.status() == WL_CONNECTED);
+}
+
 void WiFiManager::setCredentials(String &ssid, String &pw, String &hostname, bool reset)
 {
     _ssid = ssid;
