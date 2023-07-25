@@ -27,39 +27,11 @@ void RainbowPattern::rainbowAnimUpdate(const AnimationParam &param)
 
         for (int i = 0; i < _pixelCount; i++)
         {
-            byte* c = wheel((i * 256 / _pixelCount) & 255);
-            RgbwColor pixelColor = RgbwColor(c[0], c[1], c[2], 0);
-            uint16_t pixelIndex = (i) % _pixelCount;
+            float hue = (float)i / (float)_pixelCount;
+            HsbColor pixelColor(hue, 1, 1);
+            uint16_t pixelIndex = (_frontPixel + i) % _pixelCount;
             
             _pStrip->SetPixelColor(pixelIndex, pixelColor);
         }
     }
-}
-
-byte *RainbowPattern::wheel(byte wheelPos)
-{
-    static byte c[3];
-
-    if (wheelPos < 85)
-    {
-        c[0] = wheelPos * 3;
-        c[1] = 255 - wheelPos * 3;
-        c[2] = 0;
-    }
-    if (wheelPos < 170)
-    {
-        wheelPos -= 85;
-        c[0] = 255 - wheelPos * 3;
-        c[1] = 0;
-        c[2] = wheelPos * 3;
-    }
-    else
-    {
-        wheelPos -= 170;
-        c[0] = 0;
-        c[1] = wheelPos * 3;
-        c[2] = 255 - wheelPos * 3;
-    }
-
-    return c;
 }
