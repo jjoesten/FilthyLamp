@@ -12,7 +12,7 @@ LEDStrip::LEDStrip(ConfigBase &ledNvValues) :
     _isSetup = false;
     _isSleeping = false;
     _ledPin = 2;
-    _pixelCount = 4;
+    _pixelCount = 20;
 }
 
 void LEDStrip::setup(ConfigBase *pConfig, const char *ledStripName)
@@ -53,9 +53,13 @@ void LEDStrip::setup(ConfigBase *pConfig, const char *ledStripName)
 
     // Delete NeoStrip object if it exists
     if (_pStrip)
+    {
         delete _pStrip;
+        Log.trace("%s_pStrip deleted\n", MODULE_PREFIX);
+    }
 
     _pStrip = new NeoPixelBusLg<NeoGrbwFeature, NeoEsp8266Uart1Sk6812Method>((uint16_t)_pixelCount, (uint8_t)_ledPin);
+    Log.trace("%s_pStrip created\n", MODULE_PREFIX);
 
     // Get strip display properties
     String ledDisplayConfigStr = _ledNvValues.getConfigStr();
@@ -71,15 +75,19 @@ void LEDStrip::setup(ConfigBase *pConfig, const char *ledStripName)
         _ledOn = _ledNvValues.getLong("ledOn", 0) == 1;
         _stripBrightness = _ledNvValues.getLong("stripBrightness", 255);
         _pattern = _ledNvValues.getString("pattern", "WarmWhite");
-        Log.trace("%sLED Configured On: %d, Brightness: %d, Pattern: %s\n", MODULE_PREFIX, _ledOn, _stripBrightness, _pattern);
+        _patternParams = _ledNvValues.getString("patternParams", "{}");
+        Log.trace("%sLED Configured On: %d, Brightness: %d, Pattern: %s, PatternParams: %s\n", MODULE_PREFIX, _ledOn, _stripBrightness, _pattern, _patternParams);
     }
-
+    
+    Log.trace("%s_pStrip.Begin()\n", MODULE_PREFIX);
     _pStrip->Begin();
+    Log.trace("%s_pStrip.Show()\n", MODULE_PREFIX);
     _pStrip->Show();
 
     setupPattern();
 
-    _isSetup = true;    
+    _isSetup = true;
+    Log.trace("%sLED setup complete\n", MODULE_PREFIX);   
 }
 
 void LEDStrip::service()
@@ -122,9 +130,11 @@ void LEDStrip::updateLedFromConfig(const uint8_t *pData, int len)
     }
 
     String patternParams = RdJson::getString("patternParams", "", pLedJson);
+    Log.notice("%spatternParams %s\n", MODULE_PREFIX, patternParams.c_str());
     if (patternParams != _patternParams)
     {
-        _patternParams = patternParams;
+        _patternParams = patternParams;        
+        _activePattern->paramsChanged(_patternParams);
         changed = true;
     }
 
@@ -150,7 +160,7 @@ void LEDStrip::updateNv()
     jsonStr += ",";
     jsonStr += "\"pattern\":\"" + _pattern + "\"";
     jsonStr += ",";
-    jsonStr += "\"patternParams\":\"" + _patternParams + "\"";
+    jsonStr += "\"patternParams\":" + _patternParams;
     jsonStr += "}";
 
     _ledNvValues.setConfigData(jsonStr.c_str());
@@ -168,6 +178,16 @@ void LEDStrip::setupPattern()
         _activePattern = new SingleColorPattern(_pStrip, RgbwColor(0,0,0,255));
     else if (_pattern == "Rainbow")
         _activePattern = new RainbowPattern(_pStrip);
+    else if (_pattern == "SingleColor")
+    {
+        // Get color stored in settings, default to blue
+        Log.notice("%s_patternParams %s\n", MODULE_PREFIX, _patternParams.c_str());
+        String color = RdJson::getString("color", "0000FF", _patternParams.c_str());
+        Log.notice("%scolor %s\n", MODULE_PREFIX, color);
+        _activePattern = new SingleColorPattern(_pStrip, RgbwColor(HtmlColor(strtoul(color.c_str(), 0, 16))));
+    }
     else
         _activePattern = new SingleColorPattern(_pStrip, RgbwColor(255,0,0,0));
+
+    _activePattern->setup();
 }

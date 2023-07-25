@@ -9,6 +9,7 @@ RainbowPattern::RainbowPattern(NeoPixelBusLg<NeoGrbwFeature, NeoEsp8266Uart1Sk68
 void RainbowPattern::setup()
 {
     animations.StartAnimation(0, 100, std::bind(&RainbowPattern::rainbowAnimUpdate, this, std::placeholders::_1));
+    Log.trace("RainbowPattern StartAnimation\n");
 }
 
 void RainbowPattern::update()
@@ -20,22 +21,18 @@ void RainbowPattern::rainbowAnimUpdate(const AnimationParam &param)
 {
     if (param.state == AnimationState_Completed)
     {
-        Log.trace("Restarting Rainbow Animation\n");
         animations.RestartAnimation(param.index);
 
+        _frontPixel = (_frontPixel + 1) % _pixelCount;
+
         for (int i = 0; i < _pixelCount; i++)
-            _pStrip->SetPixelColor(i, RgbwColor(255, 0, 255, 0));
-
-        // _frontPixel = (_frontPixel + 1) % _pixelCount;
-
-        // for (int i = 0; i < _pixelCount; i++)
-        // {
-        //     byte* c = wheel((i * 256 / _pixelCount) & 255);
-        //     RgbwColor pixelColor = RgbwColor(c[0], c[1], c[2], 0);
-        //     uint16_t pixelIndex = (_frontPixel + 1) % _pixelCount;
+        {
+            byte* c = wheel((i * 256 / _pixelCount) & 255);
+            RgbwColor pixelColor = RgbwColor(c[0], c[1], c[2], 0);
+            uint16_t pixelIndex = (i) % _pixelCount;
             
-        //     _pStrip->SetPixelColor(pixelIndex, pixelColor);
-        // }
+            _pStrip->SetPixelColor(pixelIndex, pixelColor);
+        }
     }
 }
 

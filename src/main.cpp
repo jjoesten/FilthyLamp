@@ -33,7 +33,7 @@ static const char *hwConfigJSON = {
     "\"OTAUpdate\":{\"enabled\":1,\"directOk\":1},"
     "\"serialConsole\":{\"portNum\":0},"
     "\"commandSerial\":{\"portNum\":-1,\"baudRate\":115200},"
-    "\"defaultLampType\":\"FilthyStick\""
+    "\"defaultLampType\":\"DIYHue Singe Floor Lamp\""
     "}"
 };
 
@@ -57,7 +57,7 @@ LEDStrip ledStrip(ledStripConfig);
 
 // Rest API System
 #include "RestAPISystem.h"
-RestAPISystem restAPISystem(wifiManager, ledStrip, systemType, systemVersion);
+RestAPISystem restAPISystem(hwConfig, lampConfig, wifiManager, ledStrip, systemType, systemVersion);
 
 void setup() 
 {
@@ -83,12 +83,14 @@ void setup()
 
     // Web Server
     webServer.setup(hwConfig);
-    webServer.addEndpoints(restAPIEndpoints);
-    
+    webServer.addEndpoints(restAPIEndpoints);    
 
     // LED strip
     ledStripConfig.setup();
     ledStrip.setup(&lampConfig, "lampConfig/ledStrip");
+
+    // Reconfigure system
+    restAPISystem.reconfigure();
 }
 
 void loop() 
