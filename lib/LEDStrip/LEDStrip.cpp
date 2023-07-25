@@ -4,6 +4,7 @@
 #include "Patterns/RainbowPattern.h"
 #include "Patterns/FirePattern.h"
 #include "Patterns/MeteorRain.h"
+#include "Patterns/ColorCyclePattern.h"
 
 
 static const char* MODULE_PREFIX = "LEDStrip: ";
@@ -184,6 +185,8 @@ void LEDStrip::setupPattern()
         _activePattern = new FirePattern(_pStrip, _patternParams);
     else if (_pattern == "MeteorRain")
         _activePattern = new MeteorRainPattern(_pStrip, _patternParams);
+    else if (_pattern == "ColorCycle")
+        _activePattern = new ColorCyclePattern(_pStrip, _patternParams);
     else if (_pattern == "SingleColor")
     {
         // Get color stored in settings, default to blue

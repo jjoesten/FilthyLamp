@@ -1,0 +1,43 @@
+#include "ColorCyclePattern.h"
+#include "RdJson.h"
+
+ColorCyclePattern::ColorCyclePattern(NeoPixelBusLg<NeoGrbwFeature, NeoEsp8266Uart1Sk6812Method> *pStrip) :
+    PatternBase(pStrip)
+{
+}
+
+ColorCyclePattern::ColorCyclePattern(NeoPixelBusLg<NeoGrbwFeature, NeoEsp8266Uart1Sk6812Method> *pStrip, String &params) :
+    ColorCyclePattern::ColorCyclePattern(pStrip)
+{
+    paramsChanged(params);
+}
+
+void ColorCyclePattern::setup()
+{
+    animations.StartAnimation(0, _delay, std::bind(&ColorCyclePattern::animUpdate, this, std::placeholders::_1));
+}
+
+void ColorCyclePattern::update()
+{
+    animations.UpdateAnimations();
+}
+
+void ColorCyclePattern::paramsChanged(String &params)
+{
+    long delay = RdJson::getLong("delay", _delay, params.c_str());
+    if (delay != _delay)
+    {
+        _delay = delay;
+        animations.ChangeAnimationDuration(0, _delay);
+    }
+}
+
+void ColorCyclePattern::animUpdate(const AnimationParam &param)
+{
+    HsbColor pixelColor(param.progress, 1, 1);
+    for (int i = 0; i < _pixelCount; i++)
+        _pStrip->SetPixelColor(i, pixelColor);
+
+    if (param.state == AnimationState_Completed)
+        animations.RestartAnimation(param.index);
+}
