@@ -134,7 +134,7 @@ void RestAPISystem::apiPostSettingsBody(String &reqStr, uint8_t *pData, size_t l
     Log.notice("%sPostSettingsBody len %d\n", MODULE_PREFIX, len);
     
     // Check sensible length
-    if (len + 10 > _lampConfig.getMaxLen())
+    if ((int)len + 10 > _lampConfig.getMaxLen())
         return;
 
     char* pTmp = new char[len + 1];

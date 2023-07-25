@@ -51,7 +51,7 @@ ConfigNVS wifiConfig("wifi", 100);
 SerialConsole serialConsole;
 
 // Led Strip
-ConfigNVS ledStripConfig("ledStrip", 100);
+ConfigNVS ledStripConfig("ledStrip", 500);
 #include "LEDStrip.h"
 LEDStrip ledStrip(ledStripConfig);
 

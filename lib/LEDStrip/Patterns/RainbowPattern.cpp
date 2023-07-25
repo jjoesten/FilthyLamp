@@ -1,20 +1,36 @@
 #include "RainbowPattern.h"
-#include "ArduinoLog.h"
+#include "RdJson.h"
 
 RainbowPattern::RainbowPattern(NeoPixelBusLg<NeoGrbwFeature, NeoEsp8266Uart1Sk6812Method> *pStrip) :
     PatternBase(pStrip)
 {
 }
 
+RainbowPattern::RainbowPattern(NeoPixelBusLg<NeoGrbwFeature, NeoEsp8266Uart1Sk6812Method> *pStrip, String &params) :
+    RainbowPattern::RainbowPattern(pStrip)
+{
+    // Handler parameters
+    paramsChanged(params);
+}
+
 void RainbowPattern::setup()
 {
-    animations.StartAnimation(0, 100, std::bind(&RainbowPattern::rainbowAnimUpdate, this, std::placeholders::_1));
-    Log.trace("RainbowPattern StartAnimation\n");
+    animations.StartAnimation(0, _delay, std::bind(&RainbowPattern::rainbowAnimUpdate, this, std::placeholders::_1));
 }
 
 void RainbowPattern::update()
 {
     animations.UpdateAnimations();
+}
+
+void RainbowPattern::paramsChanged(String &params)
+{
+    long delay = RdJson::getLong("delay", _delay, params.c_str());
+    if (delay != _delay)
+    {
+        _delay = delay;
+        animations.ChangeAnimationDuration(0, _delay);
+    }
 }
 
 void RainbowPattern::rainbowAnimUpdate(const AnimationParam &param)

@@ -7,14 +7,17 @@ class RainbowPattern : public PatternBase
 {
 public:
     RainbowPattern(NeoPixelBusLg<NeoGrbwFeature, NeoEsp8266Uart1Sk6812Method>* pStrip);
+    RainbowPattern(NeoPixelBusLg<NeoGrbwFeature, NeoEsp8266Uart1Sk6812Method>* pStrip, String& params);
 
     void setup();
     void update();
 
+    void paramsChanged(String &params);
+
 private:
     NeoPixelAnimator animations{1};
     void rainbowAnimUpdate(const AnimationParam& param);
-    byte* wheel(byte wheelPos);
-
+    
+    long _delay = 500;
     uint16_t _frontPixel;
 };

@@ -30,7 +30,3 @@ void SingleColorPattern::paramsChanged(String &params)
     HtmlColor htmlColor(colorHex);
     _pixelColor = RgbwColor(htmlColor);
 }
-
-void SingleColorPattern::setPixelColor()
-{
-}

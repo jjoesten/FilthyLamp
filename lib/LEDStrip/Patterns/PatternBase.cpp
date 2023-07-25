@@ -6,6 +6,12 @@ PatternBase::PatternBase(NeoPixelBusLg<NeoGrbwFeature, NeoEsp8266Uart1Sk6812Meth
     _pixelCount = _pStrip->PixelCount();
 }
 
+PatternBase::~PatternBase()
+{
+    if (_pStrip)
+        delete _pStrip;
+}
+
 void PatternBase::paramsChanged(String &params)
 {
 }

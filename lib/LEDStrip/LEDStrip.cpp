@@ -2,6 +2,8 @@
 #include "Patterns/PatternBase.h"
 #include "Patterns/SingleColorPattern.h"
 #include "Patterns/RainbowPattern.h"
+#include "Patterns/FirePattern.h"
+#include "Patterns/MeteorRain.h"
 
 
 static const char* MODULE_PREFIX = "LEDStrip: ";
@@ -178,13 +180,16 @@ void LEDStrip::setupPattern()
         _activePattern = new SingleColorPattern(_pStrip, RgbwColor(0,0,0,255));
     else if (_pattern == "Rainbow")
         _activePattern = new RainbowPattern(_pStrip);
+    else if (_pattern == "Fire")
+        _activePattern = new FirePattern(_pStrip, _patternParams);
+    else if (_pattern == "MeteorRain")
+        _activePattern = new MeteorRainPattern(_pStrip, _patternParams);
     else if (_pattern == "SingleColor")
     {
         // Get color stored in settings, default to blue
-        Log.notice("%s_patternParams %s\n", MODULE_PREFIX, _patternParams.c_str());
         String color = RdJson::getString("color", "0000FF", _patternParams.c_str());
         Log.notice("%scolor %s\n", MODULE_PREFIX, color);
-        _activePattern = new SingleColorPattern(_pStrip, RgbwColor(HtmlColor(strtoul(color.c_str(), 0, 16))));
+        _activePattern = new SingleColorPattern(_pStrip, HtmlColor(strtoul(color.c_str(), 0, 16)));
     }
     else
         _activePattern = new SingleColorPattern(_pStrip, RgbwColor(255,0,0,0));

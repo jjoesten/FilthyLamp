@@ -14,8 +14,6 @@ public:
 
     void paramsChanged(String& params);
 
-    void setPixelColor();
-
 private:
     RgbwColor _pixelColor = RgbwColor(0,0,0,255);
 };
