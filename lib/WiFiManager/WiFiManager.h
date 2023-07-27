@@ -44,4 +44,5 @@ public:
     String formConfigStr();
 
     void setCredentials(String &ssid, String &pw, String &hostname, bool reset);
+    void clearCredentials();
 };

@@ -28,6 +28,7 @@ public:
 
     // API Endpoint methods
     void apiWifiSet(String &reqStr, String &respStr);
+    void apiWifiClear(String &reqStr, String &respStr);
 
     void apiReset(String &reqStr, String &respStr);
 

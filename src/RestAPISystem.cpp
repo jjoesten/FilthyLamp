@@ -25,6 +25,11 @@ void RestAPISystem::setup(RestAPIEndpoints &endpoints)
                 std::bind(&RestAPISystem::apiWifiSet, this, std::placeholders::_1, std::placeholders::_2),
                 "Setup WiFi SSID/password/hostname");
 
+    // Clear WiFi Settings
+    endpoints.addEndpoint("wc", RestAPIEndpointDef::ENDPOINT_CALLBACK, RestAPIEndpointDef::ENDPOINT_GET,
+                std::bind(&RestAPISystem::apiWifiClear, this, std::placeholders::_1, std::placeholders::_2),
+                "Clear WiFi Settings");
+
     // System Reset
     endpoints.addEndpoint("reset", RestAPIEndpointDef::ENDPOINT_CALLBACK, RestAPIEndpointDef::ENDPOINT_GET,
                 std::bind(&RestAPISystem::apiReset, this, std::placeholders::_1, std::placeholders::_2),
@@ -94,6 +99,13 @@ void RestAPISystem::apiWifiSet(String &reqStr, String &respStr)
         rslt = true;
     }
     Utils::setJsonBoolResult(respStr, rslt);
+}
+
+void RestAPISystem::apiWifiClear(String &reqStr, String &respStr)
+{
+    _wifiManager.clearCredentials();
+    Log.notice("%sCleared WiFi Credentials\n", MODULE_PREFIX);
+    Utils::setJsonBoolResult(respStr, true);
 }
 
 void RestAPISystem::apiReset(String &reqStr, String &respStr)

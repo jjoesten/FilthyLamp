@@ -132,6 +132,19 @@ void WiFiManager::setCredentials(String &ssid, String &pw, String &hostname, boo
     }
 }
 
+void WiFiManager::clearCredentials()
+{
+    _ssid = "";
+    _password = "";
+    _hostname = _defaultHostname;
+
+    if (_pConfigBase)
+    {
+        _pConfigBase->setConfigData(formConfigStr().c_str());
+        _pConfigBase->writeConfig();
+    }
+}
+
 String WiFiManager::formConfigStr()
 {
     return "{\"WiFiSSID\":\"" + _ssid + "\",\"WiFiPW\":\"" + _password + "\",\"WiFiHostname\":\"" + _hostname + "\"}";
