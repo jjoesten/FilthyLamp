@@ -5,6 +5,7 @@ FirePattern::FirePattern(NeoPixelBusLg<NeoGrbwFeature, NeoEsp8266Uart1Sk6812Meth
     PatternBase(pStrip)
 {
     _heat.resize(_pixelCount);
+    _patternName = "Fire";
 }
 
 FirePattern::FirePattern(NeoPixelBusLg<NeoGrbwFeature, NeoEsp8266Uart1Sk6812Method> *pStrip, String &params) :

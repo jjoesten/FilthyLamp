@@ -4,6 +4,7 @@
 MeteorRainPattern::MeteorRainPattern(NeoPixelBusLg<NeoGrbwFeature, NeoEsp8266Uart1Sk6812Method> *pStrip) :
     PatternBase(pStrip)
 {
+    _patternName = "MeteorRain";
 }
 
 MeteorRainPattern::MeteorRainPattern(NeoPixelBusLg<NeoGrbwFeature, NeoEsp8266Uart1Sk6812Method> *pStrip, String &params) :

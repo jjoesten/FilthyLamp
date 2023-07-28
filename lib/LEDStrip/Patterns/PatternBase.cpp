@@ -15,3 +15,13 @@ PatternBase::~PatternBase()
 void PatternBase::paramsChanged(String &params)
 {
 }
+
+String PatternBase::getName()
+{
+    return _patternName;
+}
+
+bool PatternBase::isAnimating()
+{
+    return false;
+}

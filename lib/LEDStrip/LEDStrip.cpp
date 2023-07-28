@@ -5,6 +5,7 @@
 #include "Patterns/FirePattern.h"
 #include "Patterns/MeteorRain.h"
 #include "Patterns/ColorCyclePattern.h"
+#include "Patterns/StatusOkPattern.h"
 
 
 static const char* MODULE_PREFIX = "LEDStrip: ";
@@ -16,6 +17,7 @@ LEDStrip::LEDStrip(ConfigBase &ledNvValues) :
     _isSleeping = false;
     _ledPin = 2;
     _pixelCount = 20;
+    _statusPatternPlaying = false;
 }
 
 void LEDStrip::setup(ConfigBase *pConfig, const char *ledStripName)
@@ -95,6 +97,20 @@ void LEDStrip::setup(ConfigBase *pConfig, const char *ledStripName)
 
 void LEDStrip::service()
 {
+    if (_statusPatternPlaying)
+    {
+        if (!_activePattern->isAnimating())
+        {
+            Log.trace("%sStatusPattern Not Animating\n", MODULE_PREFIX);
+            if (_previousPattern)
+                _activePattern = _previousPattern;
+            else
+                _activePattern = new SingleColorPattern(_pStrip, RgbwColor(0,0,0,255));
+            _pattern = _activePattern->getName();
+            _statusPatternPlaying = false;
+        }
+    }
+
     _pStrip->SetLuminance(_stripBrightness);
 
     _activePattern->update();
@@ -174,8 +190,8 @@ void LEDStrip::updateNv()
 
 void LEDStrip::setupPattern()
 {
-    if (_activePattern)
-        delete _activePattern;
+    // if (_activePattern)
+    //         delete _activePattern;
 
     if (_pattern == "WarmWhite")
         _activePattern = new SingleColorPattern(_pStrip, RgbwColor(0,0,0,255));
@@ -193,6 +209,12 @@ void LEDStrip::setupPattern()
         String color = RdJson::getString("color", "0000FF", _patternParams.c_str());
         Log.notice("%scolor %s\n", MODULE_PREFIX, color);
         _activePattern = new SingleColorPattern(_pStrip, HtmlColor(strtoul(color.c_str(), 0, 16)));
+    }
+    else if (_pattern == "StatusOk")
+    {
+        _previousPattern = _activePattern;
+        _activePattern = new StatusOkPattern(_pStrip);
+        _statusPatternPlaying = true;
     }
     else
         _activePattern = new SingleColorPattern(_pStrip, RgbwColor(255,0,0,0));

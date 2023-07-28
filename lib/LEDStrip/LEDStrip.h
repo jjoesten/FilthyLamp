@@ -34,6 +34,8 @@ private:
     String _pattern;
     String _patternParams;
 
+    bool _statusPatternPlaying;
+
     ConfigBase& _ledNvValues;
 
     // NeoPixelBus
@@ -42,4 +44,5 @@ private:
 
     // LED Pattern
     PatternBase* _activePattern = NULL;
+    PatternBase* _previousPattern = NULL;
 };

@@ -6,13 +6,18 @@ class PatternBase
 {
 public:
     PatternBase(NeoPixelBusLg<NeoGrbwFeature, NeoEsp8266Uart1Sk6812Method>* pStrip);
-    ~PatternBase();
+    virtual ~PatternBase();
     virtual void setup() = 0;
     virtual void update() = 0;
     virtual void paramsChanged(String& params);
+
+    virtual String getName();
+    virtual bool isAnimating();
 
 protected:
     NeoPixelBusLg<NeoGrbwFeature, NeoEsp8266Uart1Sk6812Method> *_pStrip;
 
     uint16_t _pixelCount = 0;
+
+    String _patternName = "";
 };

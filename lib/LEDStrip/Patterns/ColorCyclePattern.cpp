@@ -4,6 +4,7 @@
 ColorCyclePattern::ColorCyclePattern(NeoPixelBusLg<NeoGrbwFeature, NeoEsp8266Uart1Sk6812Method> *pStrip) :
     PatternBase(pStrip)
 {
+    _patternName = "ColorCycle";
 }
 
 ColorCyclePattern::ColorCyclePattern(NeoPixelBusLg<NeoGrbwFeature, NeoEsp8266Uart1Sk6812Method> *pStrip, String &params) :
