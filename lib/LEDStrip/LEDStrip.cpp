@@ -6,6 +6,8 @@
 #include "Patterns/MeteorRain.h"
 #include "Patterns/ColorCyclePattern.h"
 #include "Patterns/StatusOkPattern.h"
+#include "Patterns/StatusIndeterminatePattern.h"
+#include "Patterns/StatusVariableDurationPattern.h"
 
 
 static const char* MODULE_PREFIX = "LEDStrip: ";
@@ -214,6 +216,18 @@ void LEDStrip::setupPattern()
     {
         _previousPattern = _activePattern;
         _activePattern = new StatusOkPattern(_pStrip);
+        _statusPatternPlaying = true;
+    }
+    else if (_pattern == "StatusIndeterminate")
+    {
+        _previousPattern = _activePattern;
+        _activePattern = new StatusIndeterminatePattern(_pStrip, RgbwColor(0, 0, 255, 30));
+        _statusPatternPlaying = true;
+    }
+    else if (_pattern = "StatusVariable")
+    {
+        _previousPattern = _activePattern;
+        _activePattern = new StatusVariableDurationPattern(_pStrip, RgbwColor(255, 0, 0, 0));
         _statusPatternPlaying = true;
     }
     else
