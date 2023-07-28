@@ -15,7 +15,7 @@ ColorCyclePattern::ColorCyclePattern(NeoPixelBusLg<NeoGrbwFeature, NeoEsp8266Uar
 
 void ColorCyclePattern::setup()
 {
-    animations.StartAnimation(0, _delay, std::bind(&ColorCyclePattern::animUpdate, this, std::placeholders::_1));
+    animations.StartAnimation(0, _duration, std::bind(&ColorCyclePattern::animUpdate, this, std::placeholders::_1));
 }
 
 void ColorCyclePattern::update()
@@ -25,11 +25,11 @@ void ColorCyclePattern::update()
 
 void ColorCyclePattern::paramsChanged(String &params)
 {
-    long delay = RdJson::getLong("delay", _delay, params.c_str());
-    if (delay != _delay)
+    long delay = RdJson::getLong("duration", _duration, params.c_str());
+    if (delay != _duration)
     {
-        _delay = delay;
-        animations.ChangeAnimationDuration(0, _delay);
+        _duration = delay;
+        animations.ChangeAnimationDuration(0, _duration);
     }
 }
 

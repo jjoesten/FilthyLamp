@@ -21,7 +21,7 @@ private:
 
     AnimEaseFunction meteorEase = NeoEase::CubicIn;
 
-    long _fade = 50;
+    int _fade = 50;
     long _meteorSpeed = 5000;
     int _meteorSize = 3;
     bool _randomDecay = true;

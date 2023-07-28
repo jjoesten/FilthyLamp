@@ -18,5 +18,5 @@ private:
     NeoPixelAnimator animations{1};
     void animUpdate(const AnimationParam& param);
 
-    long _delay = 5000;
+    long _duration = 5000;
 };

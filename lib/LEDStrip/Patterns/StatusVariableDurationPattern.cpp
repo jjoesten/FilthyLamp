@@ -5,6 +5,7 @@ StatusVariableDurationPattern::StatusVariableDurationPattern(NeoPixelBusLg<NeoGr
     PatternBase(pStrip)
 {
     _initialPixelColor.resize(_pixelCount);
+    _patternName = "StatusVariable";
 }
 
 StatusVariableDurationPattern::StatusVariableDurationPattern(NeoPixelBusLg<NeoGrbwFeature, NeoEsp8266Uart1Sk6812Method> *pStrip, RgbwColor pixelColor) :
@@ -60,7 +61,7 @@ void StatusVariableDurationPattern::paramsChanged(String &params)
     if (colorStr.length() > 0)
         _pixelColor = HtmlColor(strtoul(colorStr.c_str(), 0, 16));
 
-    long white = RdJson::getLong("white", 0, params.c_str());
+    uint8_t white = RdJson::getLong("white", 0, params.c_str());
     _pixelColor.W = white;
     
 }
