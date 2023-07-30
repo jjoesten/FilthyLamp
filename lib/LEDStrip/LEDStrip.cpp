@@ -105,7 +105,10 @@ void LEDStrip::service()
         {
             Log.trace("%sStatusPattern Not Animating\n", MODULE_PREFIX);
             if (_previousPattern)
+            {
+                Log.notice("%s_previousPattern: %s\n", MODULE_PREFIX, _previousPattern->getName());
                 _activePattern = _previousPattern;
+            }
             else
                 _activePattern = new SingleColorPattern(_pStrip, RgbwColor(0,0,0,255));
             _pattern = _activePattern->getName();
@@ -163,6 +166,28 @@ void LEDStrip::updateLedFromConfig(const uint8_t *pData, int len)
         updateNv();
 }
 
+void LEDStrip::setCode(int code)
+{
+    if ((!_isSetup) || ((_code == code) && (code > 0)))
+        return;
+
+    // Code 1 is WiFi Connecting, rapid blue pulse
+    if (code == 1)
+    {
+        _pattern = "StatusIndeterminate";
+        setupPattern();
+    }
+
+    // Code 0 is StatusOk
+    if (code == 0)
+    {
+        _pattern = "StatusOk";
+        setupPattern();
+    }
+
+    _code = code;
+}
+
 void LEDStrip::configChanged()
 {
     Log.trace("%sconfigChanged\n", MODULE_PREFIX);
@@ -214,7 +239,11 @@ void LEDStrip::setupPattern()
     }
     else if (_pattern == "StatusOk")
     {
-        _previousPattern = _activePattern;
+        Log.notice("%s_previousPattern%s", MODULE_PREFIX, _activePattern->getName().substring(0,6));
+        if (_activePattern->getName().substring(0, 6) != "Status")
+        {            
+            _previousPattern = _activePattern;
+        }
         _activePattern = new StatusOkPattern(_pStrip);
         _statusPatternPlaying = true;
     }

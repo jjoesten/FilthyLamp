@@ -4,6 +4,7 @@
 #include "ESP8266WiFi.h"
 
 class ConfigBase;
+class LEDStrip;
 
 class WiFiManager
 {
@@ -13,6 +14,8 @@ private:
     String _password;
     static String _hostname;
     String _defaultHostname;
+
+    static LEDStrip* _pLedStrip;
 
     unsigned long _lastWifiBeginAttemptMs;
     bool _wifiFirstBeginDone;
@@ -31,9 +34,10 @@ public:
     {
         _wifiEnabled = false;
         _pConfigBase = NULL;
+        _pLedStrip = NULL;
     }
 
-    void setup(ConfigBase& hwConfig, ConfigBase *pSysConfig, const char *defaultHostname);
+    void setup(ConfigBase& hwConfig, ConfigBase *pSysConfig, const char *defaultHostname, LEDStrip *pLedStrip);
     void service();
 
     bool isConnected();

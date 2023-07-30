@@ -2,16 +2,21 @@
 #include "ConfigBase.h"
 #include <ESP8266mDNS.h>
 #include "Utils.h"
+#include "LEDStrip.h"
 
 static const char* MODULE_PREFIX = "WiFiManager: ";
 
+LEDStrip *WiFiManager::_pLedStrip = NULL;
+
 String WiFiManager::_hostname;
 
-void WiFiManager::setup(ConfigBase &hwConfig, ConfigBase *pSysConfig, const char *defaultHostname)
+void WiFiManager::setup(ConfigBase &hwConfig, ConfigBase *pSysConfig, const char *defaultHostname, LEDStrip *pLedStrip)
 {
     _wifiEnabled = hwConfig.getLong("wifiEnabled", 0) != 0;
     _pConfigBase = pSysConfig;
     _defaultHostname = defaultHostname;
+
+    _pLedStrip = pLedStrip;
     
     _ssid = pSysConfig->getString("WiFiSSID", "");
     _password = pSysConfig->getString("WiFiPW", "");
@@ -47,6 +52,9 @@ void WiFiManager::service()
             WiFi.setHostname(_hostname.c_str());
             _lastWifiBeginAttemptMs = millis();
             _wifiFirstBeginDone = true;
+
+            if (_pLedStrip)
+                _pLedStrip->setCode(1);
         }
     }
 }
@@ -59,6 +67,9 @@ void WiFiManager::wifiEventHandler(WiFiEvent_t event)
     {
         case WIFI_EVENT_STAMODE_GOT_IP:
             Log.notice("%sGotIP %s\n", MODULE_PREFIX, WiFi.localIP().toString().c_str());
+
+            if (_pLedStrip)
+                _pLedStrip->setCode(0);
 
             if (MDNS.begin(_hostname.c_str()))
                 Log.notice("%smDNS responder started with hostname %s\n", MODULE_PREFIX, _hostname.c_str());
@@ -74,6 +85,9 @@ void WiFiManager::wifiEventHandler(WiFiEvent_t event)
             Log.notice("%sDisconnected\n", MODULE_PREFIX);
             
             WiFi.reconnect();
+
+            if (_pLedStrip)
+                _pLedStrip->setCode(1);
             break;
         default:
             break;

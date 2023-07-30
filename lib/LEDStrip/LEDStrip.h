@@ -16,6 +16,8 @@ public:
 
     void updateLedFromConfig(const uint8_t *pData, int len);
 
+    void setCode(int code);
+
 private:
     void configChanged();
     void updateNv();
@@ -34,6 +36,8 @@ private:
     String _pattern;
     String _patternParams;
 
+
+    int _code;
     bool _statusPatternPlaying;
 
     ConfigBase& _ledNvValues;

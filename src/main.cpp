@@ -69,11 +69,15 @@ void setup()
     // Lamp Config
     lampConfig.setup();
 
+    // LED strip
+    ledStripConfig.setup();
+    ledStrip.setup(&lampConfig, "lampConfig/ledStrip");
+
     // WiFi Config
     wifiConfig.setup();
 
     // WiFi Manager
-    wifiManager.setup(hwConfig, &wifiConfig, systemType);
+    wifiManager.setup(hwConfig, &wifiConfig, systemType, &ledStrip);
 
     // Serial Console
     serialConsole.setup(hwConfig, restAPIEndpoints);
@@ -84,10 +88,6 @@ void setup()
     // Web Server
     webServer.setup(hwConfig);
     webServer.addEndpoints(restAPIEndpoints);    
-
-    // LED strip
-    ledStripConfig.setup();
-    ledStrip.setup(&lampConfig, "lampConfig/ledStrip");
 
     // Reconfigure system
     restAPISystem.reconfigure();
