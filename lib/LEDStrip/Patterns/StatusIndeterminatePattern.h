@@ -8,6 +8,7 @@ class StatusIndeterminatePattern : public PatternBase
 public:
     StatusIndeterminatePattern(NeoPixelBusLg<NeoGrbwFeature, NeoEsp8266Uart1Sk6812Method>* pStrip);
     StatusIndeterminatePattern(NeoPixelBusLg<NeoGrbwFeature, NeoEsp8266Uart1Sk6812Method>* pStrip, RgbwColor pixelColor);
+    StatusIndeterminatePattern(NeoPixelBusLg<NeoGrbwFeature, NeoEsp8266Uart1Sk6812Method>* pStrip, RgbwColor pixelColor, long duration);
 
     void setup();
     void update();

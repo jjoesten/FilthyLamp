@@ -15,6 +15,7 @@ public:
     void service();
 
     void updateLedFromConfig(const uint8_t *pData, int len);
+    void updateLedFromConfig(const char* pLedJson);
 
     void setCode(int code);
 

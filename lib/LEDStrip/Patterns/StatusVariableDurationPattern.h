@@ -7,6 +7,7 @@ class StatusVariableDurationPattern : public PatternBase
 {
 public:
     StatusVariableDurationPattern(NeoPixelBusLg<NeoGrbwFeature, NeoEsp8266Uart1Sk6812Method>* pStrip);
+    StatusVariableDurationPattern(NeoPixelBusLg<NeoGrbwFeature, NeoEsp8266Uart1Sk6812Method>* pStrip, String &patternParams);
     StatusVariableDurationPattern(NeoPixelBusLg<NeoGrbwFeature, NeoEsp8266Uart1Sk6812Method>* pStrip, RgbwColor pixelColor);
     StatusVariableDurationPattern(NeoPixelBusLg<NeoGrbwFeature, NeoEsp8266Uart1Sk6812Method>* pStrip, RgbwColor pixelColor, long fadeDownDuration, long constantDuration, long fadeUpDuration);
 

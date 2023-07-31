@@ -79,11 +79,12 @@ void LEDStrip::setup(ConfigBase *pConfig, const char *ledStripName)
     }
     else
     {
+        Log.trace("%sLoaded LED display data from NV storage: %s\n", MODULE_PREFIX, ledDisplayConfigStr.c_str());
         _ledOn = _ledNvValues.getLong("ledOn", 0) == 1;
         _stripBrightness = _ledNvValues.getLong("stripBrightness", 255);
         _pattern = _ledNvValues.getString("pattern", "WarmWhite");
         _patternParams = _ledNvValues.getString("patternParams", "{}");
-        Log.trace("%sLED Configured On: %d, Brightness: %d, Pattern: %s, PatternParams: %s\n", MODULE_PREFIX, _ledOn, _stripBrightness, _pattern, _patternParams);
+        Log.trace("%sLED Configured On: %d, Brightness: %d, Pattern: %s, PatternParams: %s\n", MODULE_PREFIX, _ledOn, _stripBrightness, _pattern, _patternParams.c_str());
     }
     
     Log.trace("%s_pStrip.Begin()\n", MODULE_PREFIX);
@@ -128,7 +129,14 @@ void LEDStrip::updateLedFromConfig(const uint8_t *pData, int len)
     char pLedJson[len + 1];
     memcpy(pLedJson, pData, len);
     pLedJson[len] = 0;
-    
+
+    updateLedFromConfig(pLedJson);
+}
+
+void LEDStrip::updateLedFromConfig(const char* pLedJson)
+{    
+    Log.trace("%s::updateLedFromConfig %s\n", MODULE_PREFIX, pLedJson);
+
     bool changed = false;
 
     bool ledOn = RdJson::getLong("ledOn", 0, pLedJson) == 1;
@@ -168,14 +176,28 @@ void LEDStrip::updateLedFromConfig(const uint8_t *pData, int len)
 
 void LEDStrip::setCode(int code)
 {
+    Log.trace("%ssetCode: %d\n", MODULE_PREFIX, code);
     if ((!_isSetup) || ((_code == code) && (code > 0)))
         return;
+
+    // Code 2 is WiFi SoftAP Mode, slow teal pulse
+    if (code == 2)
+    {
+        if (!_statusPatternPlaying)
+            _previousPattern = _activePattern;
+        _activePattern = new StatusVariableDurationPattern(_pStrip, RgbwColor(0,64,255,0), 500, 2000, 500);
+        _activePattern->setup();
+        _statusPatternPlaying = true;
+    }
 
     // Code 1 is WiFi Connecting, rapid blue pulse
     if (code == 1)
     {
-        _pattern = "StatusIndeterminate";
-        setupPattern();
+        if (!_statusPatternPlaying)
+            _previousPattern = _activePattern;
+        _activePattern = new StatusVariableDurationPattern(_pStrip, RgbwColor(0,0,255,30), 250, 500, 250);
+        _activePattern->setup();
+        _statusPatternPlaying = true;
     }
 
     // Code 0 is StatusOk
@@ -239,24 +261,24 @@ void LEDStrip::setupPattern()
     }
     else if (_pattern == "StatusOk")
     {
-        Log.notice("%s_previousPattern%s", MODULE_PREFIX, _activePattern->getName().substring(0,6));
-        if (_activePattern->getName().substring(0, 6) != "Status")
-        {            
+        Log.notice("%ssetupPattern():StatusOk _previousPattern:%s\n", MODULE_PREFIX, _activePattern->getName().c_str());
+        if (!_statusPatternPlaying) 
             _previousPattern = _activePattern;
-        }
         _activePattern = new StatusOkPattern(_pStrip);
         _statusPatternPlaying = true;
     }
     else if (_pattern == "StatusIndeterminate")
     {
-        _previousPattern = _activePattern;
+        if (!_statusPatternPlaying)
+            _previousPattern = _activePattern;
         _activePattern = new StatusIndeterminatePattern(_pStrip, RgbwColor(0, 0, 255, 30));
         _statusPatternPlaying = true;
     }
     else if (_pattern = "StatusVariable")
     {
-        _previousPattern = _activePattern;
-        _activePattern = new StatusVariableDurationPattern(_pStrip, RgbwColor(255, 0, 0, 0));
+        if (!_statusPatternPlaying)
+            _previousPattern = _activePattern;
+        _activePattern = new StatusVariableDurationPattern(_pStrip);
         _statusPatternPlaying = true;
     }
     else

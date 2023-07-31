@@ -8,6 +8,12 @@ StatusVariableDurationPattern::StatusVariableDurationPattern(NeoPixelBusLg<NeoGr
     _patternName = "StatusVariable";
 }
 
+StatusVariableDurationPattern::StatusVariableDurationPattern(NeoPixelBusLg<NeoGrbwFeature, NeoEsp8266Uart1Sk6812Method> *pStrip, String &patternParams) :
+    StatusVariableDurationPattern::StatusVariableDurationPattern(pStrip)
+{
+    paramsChanged(patternParams);
+}
+
 StatusVariableDurationPattern::StatusVariableDurationPattern(NeoPixelBusLg<NeoGrbwFeature, NeoEsp8266Uart1Sk6812Method> *pStrip, RgbwColor pixelColor) :
     StatusVariableDurationPattern::StatusVariableDurationPattern(pStrip)
 {

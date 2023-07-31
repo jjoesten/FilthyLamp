@@ -14,6 +14,12 @@ StatusIndeterminatePattern::StatusIndeterminatePattern(NeoPixelBusLg<NeoGrbwFeat
     _pixelColor = pixelColor;
 }
 
+StatusIndeterminatePattern::StatusIndeterminatePattern(NeoPixelBusLg<NeoGrbwFeature, NeoEsp8266Uart1Sk6812Method> *pStrip, RgbwColor pixelColor, long duration) :
+    StatusIndeterminatePattern::StatusIndeterminatePattern(pStrip, pixelColor)
+{
+    _duration = duration;
+}
+
 void StatusIndeterminatePattern::setup()
 {
     for (int i = 0; i < _pixelCount; i++)
