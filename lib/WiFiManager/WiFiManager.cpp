@@ -22,6 +22,9 @@ void WiFiManager::setup(ConfigBase &hwConfig, ConfigBase *pSysConfig, const char
     _password = pSysConfig->getString("WiFiPW", "");
     _hostname = pSysConfig->getString("WiFiHostname", _defaultHostname.c_str());
 
+    // TODO: AP SSID needs a unique name
+    _apssid = "FilthyLamp";
+
     if (_wifiEnabled)
     {
         WiFi.onEvent(wifiEventHandler);
@@ -47,16 +50,40 @@ void WiFiManager::service()
     {
         if (Utils::isTimeout(millis(), _lastWifiBeginAttemptMs, _wifiFirstBeginDone ? TIME_BETWEEN_WIFI_BEGIN_ATTEMPT_MS : TIME_BEFORE_FIRST_BEGIN_MS))
         {
+            if (_pLedStrip)
+                _pLedStrip->setCode(1);
+
             Log.notice("%snotConn WiFi.begin SSID %s\n", MODULE_PREFIX, _ssid.c_str());
             WiFi.begin(_ssid.c_str(), _password.c_str());
             WiFi.setHostname(_hostname.c_str());
             _lastWifiBeginAttemptMs = millis();
-            _wifiFirstBeginDone = true;
-
-            if (_pLedStrip)
-                _pLedStrip->setCode(1);
+            _wifiFirstBeginDone = true;            
         }
     }
+}
+
+void WiFiManager::toggleSoftAPMode()
+{
+    WiFiMode_t mode = WiFi.getMode();
+    Log.notice("%stoggleSoftAPMode currentMode:%d\n", MODULE_PREFIX, mode);
+
+    if (mode == WIFI_STA)
+    {
+        if (_pLedStrip)
+            _pLedStrip->setCode(2);
+
+        // Switch to AP mode
+        // WiFi.mode(WIFI_AP);
+        WiFi.softAP(_apssid);
+    }
+    else
+    {
+        // Back to STA mode
+        WiFi.mode(WIFI_STA);
+        WiFi.reconnect();
+    }
+
+    Log.notice("%sWiFi set to %d\n", MODULE_PREFIX, WiFi.getMode());
 }
 
 void WiFiManager::wifiEventHandler(WiFiEvent_t event)
@@ -68,9 +95,6 @@ void WiFiManager::wifiEventHandler(WiFiEvent_t event)
         case WIFI_EVENT_STAMODE_GOT_IP:
             Log.notice("%sGotIP %s\n", MODULE_PREFIX, WiFi.localIP().toString().c_str());
 
-            if (_pLedStrip)
-                _pLedStrip->setCode(0);
-
             if (MDNS.begin(_hostname.c_str()))
                 Log.notice("%smDNS responder started with hostname %s\n", MODULE_PREFIX, _hostname.c_str());
             else
@@ -80,14 +104,17 @@ void WiFiManager::wifiEventHandler(WiFiEvent_t event)
             }
 
             MDNS.addService("http", "tcp", 80);
+
+            if (_pLedStrip)
+                _pLedStrip->setCode(0);
             break;
         case WIFI_EVENT_STAMODE_DISCONNECTED:
             Log.notice("%sDisconnected\n", MODULE_PREFIX);
-            
-            WiFi.reconnect();
 
             if (_pLedStrip)
                 _pLedStrip->setCode(1);
+            
+            WiFi.reconnect();            
             break;
         default:
             break;
