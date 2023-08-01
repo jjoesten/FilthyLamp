@@ -8,6 +8,11 @@ const char *LampConfigurations::_lampConfigs[] = {
     " {"
     "   \"ledPin\": \"2\","
     "   \"pixelCount\": \"50\""
+    " },"
+    " \"button\":"
+    " {"
+    "   \"buttonPin\": \"15\","
+    "   \"ledPin\": \"12\""
     " }"
     "}"
     ,
@@ -18,6 +23,11 @@ const char *LampConfigurations::_lampConfigs[] = {
     " {"
     "   \"ledPin\": \"2\","
     "   \"pixelCount\": \"20\""
+    " },"
+    " \"button\":"
+    " {"
+    "   \"buttonPin\": \"15\","
+    "   \"ledPin\": \"12\""
     " }"
     "}"
 };

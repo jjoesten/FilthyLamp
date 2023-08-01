@@ -28,6 +28,10 @@ private:
     bool _deviceRestartPending;
     unsigned long _deviceRestartMs;
     static const int DEVICE_RESTART_DELAY_MS = 1000;
+
+    // Soft AP Mode
+    String _apssid;
+    uint8_t _apMaxConnections = 4;
     
 public:
     WiFiManager()
@@ -39,6 +43,8 @@ public:
 
     void setup(ConfigBase& hwConfig, ConfigBase *pSysConfig, const char *defaultHostname, LEDStrip *pLedStrip);
     void service();
+
+    void toggleSoftAPMode();
 
     bool isConnected();
 

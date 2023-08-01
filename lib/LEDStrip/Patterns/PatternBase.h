@@ -14,6 +14,9 @@ public:
     virtual String getName();
     virtual bool isAnimating();
 
+    virtual void pause();
+    virtual bool isPaused();
+
 protected:
     NeoPixelBusLg<NeoGrbwFeature, NeoEsp8266Uart1Sk6812Method> *_pStrip;
 

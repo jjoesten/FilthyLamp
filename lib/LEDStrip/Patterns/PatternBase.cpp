@@ -25,3 +25,12 @@ bool PatternBase::isAnimating()
 {
     return false;
 }
+
+void PatternBase::pause()
+{
+}
+
+bool PatternBase::isPaused()
+{
+    return false;
+}

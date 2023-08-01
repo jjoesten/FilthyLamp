@@ -23,6 +23,16 @@ bool StatusOkPattern::isAnimating()
     return animations.IsAnimating();
 }
 
+bool StatusOkPattern::isPaused()
+{
+    return animations.IsPaused();
+}
+
+void StatusOkPattern::pause()
+{
+    animations.Pause();
+}
+
 void StatusOkPattern::fadeAnimUpdate(const AnimationParam &param)
 {
     for (int i = 0; i < _pixelCount; i++)

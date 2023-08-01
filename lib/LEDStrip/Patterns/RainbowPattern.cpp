@@ -34,6 +34,16 @@ void RainbowPattern::paramsChanged(String &params)
     }
 }
 
+bool RainbowPattern::isPaused()
+{
+    return animations.IsPaused();
+}
+
+void RainbowPattern::pause()
+{
+    animations.Pause();
+}
+
 void RainbowPattern::rainbowAnimUpdate(const AnimationParam &param)
 {
     if (param.state == AnimationState_Completed)

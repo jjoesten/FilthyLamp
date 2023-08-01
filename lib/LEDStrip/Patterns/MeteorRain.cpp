@@ -67,6 +67,16 @@ void MeteorRainPattern::paramsChanged(String &params)
     }
 }
 
+bool MeteorRainPattern::isPaused()
+{
+    return animations.IsPaused();
+}
+
+void MeteorRainPattern::pause()
+{
+    animations.Pause();
+}
+
 void MeteorRainPattern::meteorAnimUpdate(const AnimationParam &param)
 {
     float progress = meteorEase(param.progress);

@@ -55,6 +55,10 @@ ConfigNVS ledStripConfig("ledStrip", 500);
 #include "LEDStrip.h"
 LEDStrip ledStrip(ledStripConfig);
 
+// Button Manager
+#include "ButtonManger.h"
+ButtonManager buttonManager(wifiManager, ledStrip);
+
 // Rest API System
 #include "RestAPISystem.h"
 RestAPISystem restAPISystem(hwConfig, lampConfig, wifiManager, ledStrip, systemType, systemVersion);
@@ -79,6 +83,9 @@ void setup()
     // WiFi Manager
     wifiManager.setup(hwConfig, &wifiConfig, systemType, &ledStrip);
 
+    // Button Manager
+    buttonManager.setup(&lampConfig, "lampConfig/button");
+
     // Serial Console
     serialConsole.setup(hwConfig, restAPIEndpoints);
 
@@ -102,6 +109,9 @@ void loop()
     // Web Server
     if (wifiManager.isConnected())
         webServer.begin(true);
+
+    // Button Mangager
+    buttonManager.service();
 
     // System API
     restAPISystem.service();

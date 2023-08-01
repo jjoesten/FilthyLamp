@@ -19,6 +19,9 @@ public:
 
     void setCode(int code);
 
+    void setLedOnOff(bool ledOn);
+    bool getLedOnOff();
+
 private:
     void configChanged();
     void updateNv();

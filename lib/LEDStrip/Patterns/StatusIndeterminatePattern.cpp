@@ -51,6 +51,16 @@ void StatusIndeterminatePattern::paramsChanged(String &params)
         _pixelColor = HtmlColor(strtoul(colorStr.c_str(), 0, 16));
 }
 
+bool StatusIndeterminatePattern::isPaused()
+{
+    return animations.IsPaused();
+}
+
+void StatusIndeterminatePattern::pause()
+{
+    animations.Pause();
+}
+
 void StatusIndeterminatePattern::fadeAnimUpdate(const AnimationParam &param)
 {
     for (int i = 0; i < _pixelCount; i++)

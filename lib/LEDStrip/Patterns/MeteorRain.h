@@ -14,6 +14,9 @@ public:
 
     void paramsChanged(String &params);
 
+    bool isPaused();
+    void pause();
+
 private:
     NeoPixelAnimator animations{2};
     void meteorAnimUpdate(const AnimationParam& param);

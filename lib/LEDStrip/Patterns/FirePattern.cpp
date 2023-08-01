@@ -50,6 +50,16 @@ void FirePattern::paramsChanged(String &params)
     }
 }
 
+bool FirePattern::isPaused()
+{
+    return animations.IsPaused();
+}
+
+void FirePattern::pause()
+{
+    animations.Pause();
+}
+
 void FirePattern::fireAnimUpdate(const AnimationParam &param)
 {
     if (param.state == AnimationState_Completed)

@@ -17,6 +17,9 @@ public:
     void paramsChanged(String& params);
     bool isAnimating();
 
+    bool isPaused();
+    void pause();
+
 private:
     NeoPixelAnimator animations{4};
     void fadeDownAnimUpdate(const AnimationParam& param);

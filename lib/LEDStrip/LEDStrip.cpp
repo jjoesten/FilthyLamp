@@ -117,11 +117,18 @@ void LEDStrip::service()
         }
     }
 
-    _pStrip->SetLuminance(_stripBrightness);
-
-    _activePattern->update();
-
+    if (_ledOn)
+    {
+        _pStrip->SetLuminance(_stripBrightness);
+        _activePattern->update();
+    }
+    else
+    {
+        _pStrip->ClearTo(RgbwColor(0,0,0,0));
+    }
+    
     _pStrip->Show();
+    
 }
 
 void LEDStrip::updateLedFromConfig(const uint8_t *pData, int len)
@@ -208,6 +215,16 @@ void LEDStrip::setCode(int code)
     }
 
     _code = code;
+}
+
+void LEDStrip::setLedOnOff(bool ledOn)
+{
+    _ledOn = ledOn;
+}
+
+bool LEDStrip::getLedOnOff()
+{
+    return _ledOn;
 }
 
 void LEDStrip::configChanged()

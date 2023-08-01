@@ -33,6 +33,16 @@ void ColorCyclePattern::paramsChanged(String &params)
     }
 }
 
+bool ColorCyclePattern::isPaused()
+{
+    return animations.IsPaused();
+}
+
+void ColorCyclePattern::pause()
+{
+    animations.Pause();
+}
+
 void ColorCyclePattern::animUpdate(const AnimationParam &param)
 {
     HsbColor pixelColor(param.progress, 1, 1);

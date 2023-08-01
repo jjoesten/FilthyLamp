@@ -77,6 +77,16 @@ bool StatusVariableDurationPattern::isAnimating()
     return animations.IsAnimating();
 }
 
+bool StatusVariableDurationPattern::isPaused()
+{
+    return animations.IsPaused();
+}
+
+void StatusVariableDurationPattern::pause()
+{
+    animations.Pause();
+}
+
 void StatusVariableDurationPattern::fadeDownAnimUpdate(const AnimationParam &param)
 {
     if (_firstRun)
