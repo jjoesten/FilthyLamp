@@ -2,13 +2,16 @@
 
 #include <Arduino.h>
 #include "ESP8266WiFi.h"
+#include <WiFiManager.h>
 
 class ConfigBase;
 class LEDStrip;
 
-class WiFiManager
+class BfWiFiManager
 {
 private:
+    WiFiManager wm;
+
     bool _wifiEnabled;
     String _ssid;
     String _password;
@@ -28,13 +31,9 @@ private:
     bool _deviceRestartPending;
     unsigned long _deviceRestartMs;
     static const int DEVICE_RESTART_DELAY_MS = 1000;
-
-    // Soft AP Mode
-    String _apssid;
-    uint8_t _apMaxConnections = 4;
     
 public:
-    WiFiManager()
+    BfWiFiManager()
     {
         _wifiEnabled = false;
         _pConfigBase = NULL;
@@ -44,7 +43,7 @@ public:
     void setup(ConfigBase& hwConfig, ConfigBase *pSysConfig, const char *defaultHostname, LEDStrip *pLedStrip);
     void service();
 
-    void toggleSoftAPMode();
+    void startConfigPortal();
 
     bool isConnected();
 

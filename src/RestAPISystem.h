@@ -1,7 +1,7 @@
 #pragma once
 
 #include <Arduino.h>
-#include <WiFiManager.h>
+#include <BfWiFiManager.h>
 #include "RestAPIEndpoints.h"
 #include "LEDStrip.h"
 #include "LampConfigurations.h"
@@ -15,13 +15,13 @@ private:
     
     ConfigBase& _systemConfig;
     ConfigBase& _lampConfig;
-    WiFiManager& _wifiManager;
+    BfWiFiManager& _wifiManager;
     LEDStrip& _ledStrip;
     String _systemType;
     static String _systemVersion;
 
 public:
-    RestAPISystem(ConfigBase& mainConfig, ConfigBase& lampConfig, WiFiManager& wifiManager, LEDStrip &ledStrip, const char* systemType, const char* systemVersion);
+    RestAPISystem(ConfigBase& mainConfig, ConfigBase& lampConfig, BfWiFiManager& wifiManager, LEDStrip &ledStrip, const char* systemType, const char* systemVersion);
 
     void setup(RestAPIEndpoints &endpoints);
     void service();

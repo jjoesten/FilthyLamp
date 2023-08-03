@@ -103,7 +103,7 @@ void ButtonManager::longHoldEvent()
 {
     // Turn SoftAP Mode On?
     Log.notice("%slongHoldEvent()\n", MODULE_PREFIX);
-    _wifiManager.toggleSoftAPMode();
+    _wifiManager.startConfigPortal();
 }
 
 void ButtonManager::configChanged()
@@ -112,7 +112,7 @@ void ButtonManager::configChanged()
     setup(_pConfig, _name.c_str());
 }
 
-ButtonManager::ButtonManager(WiFiManager &wifiManager,LEDStrip &ledStrip) :
+ButtonManager::ButtonManager(BfWiFiManager &wifiManager,LEDStrip &ledStrip) :
     _wifiManager(wifiManager),
     _ledStrip(ledStrip)
 {

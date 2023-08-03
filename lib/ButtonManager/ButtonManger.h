@@ -1,13 +1,13 @@
 #pragma once
 
 #include "LEDStrip.h"
-#include "WiFiManager.h"
+#include "BfWiFiManager.h"
 
 class ButtonManager
 {
 private:
     ConfigBase* _pConfig;
-    WiFiManager& _wifiManager;
+    BfWiFiManager& _wifiManager;
     LEDStrip& _ledStrip;
 
     // Config variables
@@ -45,7 +45,7 @@ private:
     void configChanged();
 
 public:
-    ButtonManager(WiFiManager &wifiManager, LEDStrip& ledStrip);
+    ButtonManager(BfWiFiManager &wifiManager, LEDStrip& ledStrip);
 
     void setup(ConfigBase* pConfigBase, const char* buttonName);
     void service();

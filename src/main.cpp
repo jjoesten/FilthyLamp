@@ -7,13 +7,15 @@ const char* buildTime = __TIME__;
 #include <Arduino.h>
 #include <ArduinoLog.h>
 #include <ESP8266WiFi.h>
+#include <ESP8266WebServer.h>
+#include <DNSServer.h>
 
 // Config
 #include "ConfigNVS.h"
 
 // WiFi Manager
-#include "WifiManager.h"
-WiFiManager wifiManager;
+#include "BfWifiManager.h"
+BfWiFiManager wifiManager;
 
 // Rest API Endpoints
 #include "RestAPIEndpoints.h"

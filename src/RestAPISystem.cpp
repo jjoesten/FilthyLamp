@@ -6,7 +6,7 @@ static const char* MODULE_PREFIX = "RestAPISystem: ";
 
 String RestAPISystem::_systemVersion;
 
-RestAPISystem::RestAPISystem(ConfigBase& mainConfig, ConfigBase &lampConfig, WiFiManager &wifiManager, LEDStrip &ledStrip, const char *systemType, const char *systemVersion) :
+RestAPISystem::RestAPISystem(ConfigBase& mainConfig, ConfigBase &lampConfig, BfWiFiManager &wifiManager, LEDStrip &ledStrip, const char *systemType, const char *systemVersion) :
     _systemConfig(mainConfig),
     _lampConfig(lampConfig),
     _wifiManager(wifiManager),
