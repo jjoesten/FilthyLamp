@@ -62,6 +62,15 @@ void RestAPISystem::setup(RestAPIEndpoints &endpoints)
                 std::bind(&RestAPISystem::apiPostSettings, this, std::placeholders::_1, std::placeholders::_2),
                 "Apply settings to lamp controller", "application/json", NULL, true, NULL,
                 std::bind(&RestAPISystem::apiPostSettingsBody, this, std::placeholders::_1, std::placeholders::_2, std::placeholders::_3, std::placeholders::_4, std::placeholders::_5));
+
+    // Get Command Scheduler JSON
+    endpoints.addEndpoint("cmdScheduleGet", RestAPIEndpointDef::ENDPOINT_CALLBACK, RestAPIEndpointDef::ENDPOINT_GET,
+                std::bind(&RestAPISystem::apiCmdScheduleGetConfig, this, std::placeholders::_1, std::placeholders::_2),
+                "Get Command Scheduler config");
+    endpoints.addEndpoint("cmdScheduleSet", RestAPIEndpointDef::ENDPOINT_CALLBACK, RestAPIEndpointDef::ENDPOINT_POST,
+                std::bind(&RestAPISystem::apiPostCmdSchedule, this, std::placeholders::_1, std::placeholders::_2),
+                "Set Command Scheduler config", "application/json", NULL, true, NULL,
+                    std::bind(&RestAPISystem::apiPostCmdScheduleBody, this, std::placeholders::_1, std::placeholders::_2, std::placeholders::_3, std::placeholders::_4, std::placeholders::_5));
     
 }
 
@@ -196,4 +205,23 @@ void RestAPISystem::apiSetLedBody(String &reqStr, uint8_t *pData, size_t len, si
 {
     Log.notice("%sSetLedBody len %d, %s\n", MODULE_PREFIX, len, reqStr.c_str());
     _ledStrip.updateLedFromConfig(pData, len);
+}
+
+void RestAPISystem::apiCmdScheduleGetConfig(String &reqStr, String &respStr)
+{
+    String configStr;
+    _commandScheduler.getConfig(configStr);
+    Utils::setJsonBoolResult(respStr, true, configStr.c_str());
+}
+
+void RestAPISystem::apiPostCmdSchedule(String &reqStr, String &respStr)
+{
+    Log.notice("%sPostCmdSchedule %s\n", MODULE_PREFIX, reqStr.c_str());
+    Utils::setJsonBoolResult(respStr, true);
+}
+
+void RestAPISystem::apiPostCmdScheduleBody(String &reqStr, uint8_t *pData, size_t len, size_t index, size_t total)
+{
+    Log.notice("%sPostCmdScheduleBody %s\n", MODULE_PREFIX, reqStr.c_str());
+    _commandScheduler.setConfig(pData, len);
 }

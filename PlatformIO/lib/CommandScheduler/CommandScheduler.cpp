@@ -57,6 +57,39 @@ void CommandScheduler::service()
     }
 }
 
+void CommandScheduler::getConfig(String &config)
+{
+    config = "{}";
+    if (_pConfig)
+        config = _pConfig->getConfigStr();
+}
+
+void CommandScheduler::setConfig(const char *configJson)
+{
+    if (_pConfig)
+    {
+        _pConfig->setConfigData(configJson);
+        _pConfig->writeConfig();
+        Log.trace("%ssetConfig %s\n", MODULE_PREFIX, _pConfig->getConfigCStrPtr());
+    }
+    applySetup();
+}
+
+void CommandScheduler::setConfig(uint8_t *pData, int len)
+{
+    if (!_pConfig)
+        return;
+    if (len >= _pConfig->getMaxLen())
+        return;
+    char* pTmp = new char[len + 1];
+    if (!pTmp)
+        return;
+    memcpy(pTmp, pData, len);
+    pTmp[len] = 0;
+    setConfig(pTmp);
+    delete[] pTmp;
+}
+
 void CommandScheduler::configChanged()
 {
     Log.trace("%sConfig Changed\n", MODULE_PREFIX);

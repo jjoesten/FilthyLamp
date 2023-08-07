@@ -44,5 +44,9 @@ public:
     void apiSetLed(String &reqStr, String &respStr);
     void apiSetLedBody(String &reqStr, uint8_t *pData, size_t len, size_t index, size_t total);
 
+    void apiCmdScheduleGetConfig(String &reqStr, String& respStr);
+    void apiPostCmdSchedule(String &reqStr, String &respStr);
+    void apiPostCmdScheduleBody(String &reqStr, uint8_t *pData, size_t len, size_t index, size_t total);
+
     void reconfigure();
 };
