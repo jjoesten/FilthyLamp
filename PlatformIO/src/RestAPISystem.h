@@ -5,6 +5,7 @@
 #include "RestAPIEndpoints.h"
 #include "LEDStrip.h"
 #include "LampConfigurations.h"
+#include "CommandScheduler.h"
 
 class RestAPISystem
 {
@@ -16,12 +17,13 @@ private:
     ConfigBase& _systemConfig;
     ConfigBase& _lampConfig;
     BfWiFiManager& _wifiManager;
+    CommandScheduler& _commandScheduler;
     LEDStrip& _ledStrip;
     String _systemType;
     static String _systemVersion;
 
 public:
-    RestAPISystem(ConfigBase& mainConfig, ConfigBase& lampConfig, BfWiFiManager& wifiManager, LEDStrip &ledStrip, const char* systemType, const char* systemVersion);
+    RestAPISystem(ConfigBase& mainConfig, ConfigBase& lampConfig, BfWiFiManager& wifiManager, LEDStrip &ledStrip, CommandScheduler &commandScheduler, const char* systemType, const char* systemVersion);
 
     void setup(RestAPIEndpoints &endpoints);
     void service();

@@ -48,6 +48,11 @@ ConfigNVS lampConfig("lamp", 2000);
 // Config for WiFi
 ConfigNVS wifiConfig("wifi", 100);
 
+// CommandScheduler
+ConfigNVS cmdSchedConfig("cmdSched", 500);
+#include "CommandScheduler.h"
+CommandScheduler commandScheduler;
+
 // Serial Console
 #include "SerialConsole.h"
 SerialConsole serialConsole;
@@ -63,7 +68,7 @@ ButtonManager buttonManager(wifiManager, ledStrip);
 
 // Rest API System
 #include "RestAPISystem.h"
-RestAPISystem restAPISystem(hwConfig, lampConfig, wifiManager, ledStrip, systemType, systemVersion);
+RestAPISystem restAPISystem(hwConfig, lampConfig, wifiManager, ledStrip, commandScheduler, systemType, systemVersion);
 
 void setup() 
 {
@@ -78,6 +83,9 @@ void setup()
     // LED strip
     ledStripConfig.setup();
     ledStrip.setup(&lampConfig, "lampConfig/ledStrip");
+
+    // Command Scheduler
+    commandScheduler.setup(&lampConfig, "cmdSched", &cmdSchedConfig, restAPIEndpoints);
 
     // WiFi Config
     wifiConfig.setup();
@@ -120,6 +128,9 @@ void loop()
 
     // Serial Console
     serialConsole.service();
+
+    // Command Scheduler
+    commandScheduler.service();
 
     // LED Strip
     ledStrip.service();
